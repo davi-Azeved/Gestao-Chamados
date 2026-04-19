@@ -1,0 +1,32 @@
+# Task List: Melhorias Dashboard NSG Engenharia
+
+- [x] O usuário aprovou o plano
+- [x] **ALTERAÇÃO 1 — Chamados Vencidos (Recentes vs. Antigos)**
+  - [x] Atualizar lógica no `excelParser.js`: criar `_vencidoTipo` separando `<= 20 dias` (recente) e `> 20 dias` (antigo).
+  - [x] Atualizar store (`getStats()`) para expor totais separados (`vencidosRecentes`, `vencidosAntigos`).
+  - [x] Atualizar `DashboardPage.jsx` para exibir dois cards: "Vencidos Recentes" (vermelho) e "Vencidos Antigos" (cinza escuro).
+  - [x] Atualizar Modal de Resumo do Upload para considerar adequadamente as métricas de recentes.
+- [x] **ALTERAÇÃO 2 — Resumo por Base Regional com Detalhamento**
+  - [x] Converter tabela em `DashboardPage.jsx` de estrutura simples para linhas com `expandable/collaspable` state.
+  - [x] Ao expandir, exibir sub-tabela com as agências atreladas àquela base usando a formatação de grid e exibindo percentual relativo à base.
+- [x] **ALTERAÇÃO 3 — Filtro por Status Inicia com Seções Recolhidas**
+  - [x] Modificar `BaseSection` em `ChamadosPage.jsx` para que o estado `collapsed = true` se o `filterStatus` for ativado (diferente de 'all').
+  - [x] Adicionar lógica para injetar *badges coloridos de status* na linha de cabeçalho (`area-header`) apenas se a seção estiver recolhida e há filtro ativo.
+- [x] **ALTERAÇÃO 5 — Filtro Global por Base nos Gráficos e Dashboard**
+  - [x] Adicionar `globalBaseFilter` no Zustand (`chamadosStore.js`).
+  - [x] Refatorar `getStats()` para filtrar todos os totais e distribuições (byStatus, byItem, byBase) se `globalBaseFilter` for acionado.
+  - [x] Inserir componente`<select>` no cabeçalho em `DashboardPage.jsx` e `GraficosPage.jsx`.
+  - [x] Incluir renderização condicional de cards extras (Top 3 Agência, etc) no Dashboard quando apenas uma base estiver filtrada.
+- [x] **ALTERAÇÃO 4 — Novo Módulo: Comparativo entre Duas Planilhas**
+  - [x] Criar arquivo `ComparativoPage.jsx`.
+  - [x] Implementar fluxo de drag&drop/input múltiplo para inserir `Planilha A (Antiga)` e `Planilha B (Atual)`.
+  - [x] Aplicar parser (`parseExcel()`) silenciosamente para as duas, guardando objetos `FileA` e `FileB` no estado da página comparativa.
+  - [x] Gerar lógica de Diff baseada no `_numero` do chamado (id). Identificar status: 'Fechados/Concluídos', 'Novos', 'Estagnados'.
+  - [x] Montar Layout com Cards e eventual listagem resumida dos top "novos" e "fechados".
+  - [x] Integrar no `Sidebar.jsx` e router do `App.jsx`.
+- [x] **ALTERAÇÃO 6 — Novo Módulo: Linha do Tempo e Agendamento**
+  - [x] Criar arquivo `TimelinePage.jsx`.
+  - [x] Adicionar rota no `App.jsx` (`/timeline/`) e link no `Sidebar.jsx`.
+  - [x] Implementar agrupamento de `chamados` por data (`_dataStr`) para compor calendário simples.
+  - [x] Implementar gráfico do Recharts mostrando a "evolução de novos chamados" ao longo dos dias do mês com destaque aos Vencidos.
+- [x] Concluir e fazer walkthrough.
